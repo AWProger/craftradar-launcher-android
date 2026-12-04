@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_methods_microsoft_error_no_license">В этом аккаунте не найдена покупка Minecraft. Приобрести игру можно здесь ( https://www.xbox.com/games/store/minecraft-java-bedrock-edition-for-pc/9nxp44l49shj ).\nЕсли вы играете по подписке Game Pass, создайте игровой профиль здесь ( https://www.minecraft.net/msaprofile/mygames/editprofile ).</string>
+    <string name="account_skin_model">Модель скина</string>
+    <string name="account_skin_upload_file">Загрузить скин</string>
+    <string name="account_skin_no_file_selected">Файл не выбран</string>
+    <string name="account_skin_reset">Сбросить скин</string>
+    <string name="account_skin_reset_confirm">Сбросить скин? Ваш скин будет заменён стандартным.</string>
+    <string name="account_skin_uploaded">Скин загружен</string>
+    <string name="account_skin_reset_done">Восстановлен стандартный скин</string>
+    <string name="account_cape_management">Управление плащами</string>
+    <string name="account_cape_none">Пока нет доступных плащей</string>
+    <string name="account_cape_active">Надет</string>
+    <string name="account_cape_hide">Снять плащ</string>
+    <string name="account_cape_activated">Плащ надет</string>
+    <string name="account_cape_hidden">Плащ снят</string>
+    <string name="install_installer_legacyfabric_api_warning">Legacy Fabric API установится как мод в папку mods этой сборки. Если измените рабочую папку игры, установите Legacy Fabric API заново.</string>
+    <string name="installer_running_processor">Работает установщик (Java %s)…</string>
+    <string name="installer_running_processor_step">Установка, шаг %1$d из %2$d — %3$s (Java %4$s)…</string>
+    <string name="installer_recent_logs">Последние записи журнала</string>
+    <string name="installer_process_retrying">Время ожидания истекло. Повторяем установку (попытка %1$d из %2$d)…</string>
+    <string name="installer_process_start_error">Не удалось запустить процесс установки</string>
+    <string name="installer_process_bad_state">Установщик несколько раз аварийно завершил работу. Система временно заблокировала его запуск. Немного подождите или перезапустите приложение, затем повторите установку.</string>
+    <string name="installer_process_no_exit_code">Установщик завершил работу без кода выхода. Возможна ошибка установки.</string>
+    <string name="installer_process_no_response">Установщик перестал отвечать. Процесс остановлен.</string>
+    <string name="installer_process_failed_to_start">Не удалось запустить установщик</string>
+    <string name="installer_exit_code_invalid">Установщик вернул некорректный код выхода (%1$s)</string>
+    <string name="mod_check_flashback">Мод Flashback (%s) несовместим с Android.</string>
+    <string name="mod_check_ixeris">Мод Ixeris (%s) может работать некорректно в этой игровой среде.</string>
+</resources>

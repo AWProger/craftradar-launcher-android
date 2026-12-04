@@ -1,0 +1,9 @@
+<resources>
+    <style name="CraftRadarEntryBase" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0b1014</item>
+        <item name="android:colorAccent">#4c8dff</item>
+        <item name="android:statusBarColor">#0b1014</item>
+        <item name="android:navigationBarColor">#0b1014</item>
+    </style>
+    <style name="CraftRadarEntryTheme" parent="CraftRadarEntryBase" />
+</resources>

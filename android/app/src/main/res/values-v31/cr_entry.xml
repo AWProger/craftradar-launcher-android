@@ -1,0 +1,6 @@
+<resources>
+    <style name="CraftRadarEntryTheme" parent="CraftRadarEntryBase">
+        <item name="android:windowSplashScreenBackground">#0b1014</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/cr_startup_blank</item>
+    </style>
+</resources>

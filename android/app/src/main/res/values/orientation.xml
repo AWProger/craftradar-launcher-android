@@ -1,0 +1,4 @@
+<resources>
+    <!-- Match the game's sensorLandscape, including either landscape grip. -->
+    <integer name="launcher_orientation">6</integer>
+</resources>
