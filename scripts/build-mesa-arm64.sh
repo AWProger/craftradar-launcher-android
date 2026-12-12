@@ -19,6 +19,7 @@ fetch "https://codeload.github.com/AngelAuraMC/amethyst-prebuilt-libraries/tar.g
 base="$work/recipe/renderers/mesa-libs/libs/kopper_zink"
 fetch "https://gitlab.freedesktop.org/mesa/libdrm/-/archive/$drm/libdrm-$drm.tar.gz" "$base/drm"
 export LIBDRM_INSTALL_DIR="$base/libdrm_install_dir"
+if [[ "$component" == turnip ]]; then export SDK_VER=29; fi
 cd "$base/builddirs"
 ../crossfiles/generate_libdrm-static_crossfiles.sh "$ANDROID_NDK_ROOT"
 meson setup ../drm drm-build --prefix="$LIBDRM_INSTALL_DIR/drm-static-aarch64-android" \
