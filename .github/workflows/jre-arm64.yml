@@ -1,0 +1,44 @@
+name: Android ARM64 JRE 16 KiB
+on:
+  push:
+    branches: [experiment/android-arm64-jre-16k]
+    paths: ['.github/workflows/jre-arm64.yml', 'tools/jre16k/**']
+permissions:
+  contents: read
+jobs:
+  runtime:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { java: 17, runner: ubuntu-22.04, recipe: 8d3afb06c9ba5122cd3524627bbeab6d07077384 }
+          - { java: 21, runner: ubuntu-24.04, recipe: 58540ff1dc2bf048b6a2885eb83237b7afd1cf67 }
+          - { java: 25, runner: ubuntu-24.04, recipe: cc7dec66fa4c6af7e3981fd3a464e6aeec891f6d }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/checkout@v4
+        with:
+          repository: ZalithLauncher/Android-OpenJDK-Build
+          ref: ${{ matrix.recipe }}
+          path: upstream
+          persist-credentials: false
+      - if: matrix.java == 17
+        uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - name: Build ARM64 Android runtime from pinned recipe
+        working-directory: upstream
+        run: |
+          printf '\nexport LDFLAGS+=" -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384"\n' >> set_devkit_path.sh
+          bash ci_build_arch_aarch64.sh
+      - name: Check every ELF load segment and report Java version
+        run: python3 tools/jre16k/check.py upstream/jre${{ matrix.java }}-arm64-*.tar.xz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jre${{ matrix.java }}-android-arm64
+          path: upstream/jre${{ matrix.java }}-arm64-*.tar.xz
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
