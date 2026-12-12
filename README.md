@@ -8,7 +8,7 @@
 
 [Скачать CraftRadar для Android](https://craftradar.ru/launcher.php#android) · [Скачать исходники текущего APK](https://craftradar.ru/launcher_android_dl.php?sources=1)
 
-Для Android `0.1.0-beta.16` (versionCode `16`) доступен [архив исходников этого выпуска](https://craftradar.ru/downloads/craftradar-launcher/CraftRadar-Android-0.1.0-beta.16-sources.zip). Размер ZIP — 463 577 966 байт. SHA-256 — `8480f86773ca5e7aa2291731a927f8e0f8ee49bb58f6ca3e49467d7bd528a0df`.
+Для Android `0.1.0-beta.17` (versionCode `17`) доступен [архив исходников этого выпуска](https://craftradar.ru/downloads/craftradar-launcher/CraftRadar-Android-0.1.0-beta.17-sources.zip). Размер ZIP — 463 325 070 байт. SHA-256 — `7c2b7be732367288948548dac700c9bbc2dcbf0899f4b77fcd4ef260aeac91cf`.
 
 ## Код в этом репозитории · 0.1.0-beta.1
 
