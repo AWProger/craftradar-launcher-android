@@ -1,0 +1,39 @@
+name: Experimental ARM64 graphics libraries
+on:
+  push:
+    branches: [experiment/arm64-mesa-16k]
+    paths:
+      - .github/workflows/experimental-mesa.yml
+      - scripts/build-mesa-arm64.sh
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        component: [kopper, turnip]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install native build tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ccache flex bison pkg-config ninja-build python3-venv
+          python3 -m venv "$RUNNER_TEMP/mesa-tools"
+          "$RUNNER_TEMP/mesa-tools/bin/pip" install 'meson==1.7.2' 'Mako==1.3.10' 'setuptools==79.0.1' packaging pyyaml
+          echo "$RUNNER_TEMP/mesa-tools/bin" >> "$GITHUB_PATH"
+          ndk="$ANDROID_HOME/ndk/27.3.13750724"
+          if [[ ! -d "$ndk" ]]; then sdkmanager 'ndk;27.3.13750724'; fi
+          echo "ANDROID_NDK_ROOT=$ndk" >> "$GITHUB_ENV"
+      - name: Build from upstream source
+        run: bash scripts/build-mesa-arm64.sh "${{ matrix.component }}" "$RUNNER_TEMP/result"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arm64-16k-${{ matrix.component }}
+          path: ${{ runner.temp }}/result
+          if-no-files-found: error
+          retention-days: 1
