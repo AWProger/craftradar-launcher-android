@@ -2,7 +2,11 @@
 set -euo pipefail
 component=${1:?choose kopper or turnip}
 out=${2:?choose output directory}
-work=$(mktemp -d)
+# Mesa embeds its configuration paths in the drivers. A fixed clean path keeps
+# independent GitHub runs comparable. A pre-existing path must never be reused.
+work="${MESA_WORKDIR:-/tmp/craftradar-arm64-mesa-$component}"
+mkdir -m 700 "$work"
+export SOURCE_DATE_EPOCH=1704067200
 mkdir -p "$out"
 out=$(realpath "$out")
 cd "$work"
