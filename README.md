@@ -8,36 +8,7 @@
 
 [Скачать CraftRadar для Android](https://craftradar.ru/launcher.php#android) · [Скачать исходники текущего APK](https://craftradar.ru/launcher_android_dl.php?sources=1)
 
-Для Android `0.1.0-beta.17` (versionCode `17`) доступен [архив исходников этого выпуска](https://craftradar.ru/downloads/craftradar-launcher/CraftRadar-Android-0.1.0-beta.17-sources.zip). Размер ZIP — 463 325 070 байт. SHA-256 — `7c2b7be732367288948548dac700c9bbc2dcbf0899f4b77fcd4ef260aeac91cf`.
-
-## Код в этом репозитории · 0.1.0-beta.1
-
-Версия для прямой установки работает на ARM64 с Android 8 и новее и системной страницей памяти **4 КБ**. На устройствах с другим размером страницы приложение сообщает об ограничении до открытия игровой среды. Размер страницы подключённого устройства можно проверить командой `adb shell getconf PAGE_SIZE`. Для этой беты ожидается `4096`.
-
-| Что проверить | Значение |
-| --- | --- |
-| Пакет Android | `ru.craftradar.launcher` |
-| Версия | `0.1.0-beta.1`, versionCode `1` |
-| SHA-256 подписанного APK | `9fc14b475d6306da9c677dea66667c3e4ccc412d3be5c11f16d5d8e245ee523f` |
-| SHA-256 сертификата издателя | `ff1f6d4031c472266a1255e6ef093d366fa24418c191f8fc00cefb81fbbe368e` |
-
-Сертификат скачанного файла можно проверить командой `apksigner verify --verbose --print-certs CraftRadar-Android-0.1.0-beta.1.apk` из Android SDK Build Tools. Сверьте строку `certificate SHA-256 digest` со значением в таблице.
-
-## Как изучать код
-
-- `android/app/src/main/java/ru/craftradar/mobile/` содержит интерфейс, работу с аккаунтом и серверными API, сборками, настройками и внешним видом игрока.
-- `engine-preview/mobile/ru/craftradar/mobile/` содержит мобильные компоненты, подключаемые к FCL, включая запуск игры и обработку ссылок на серверы.
-- `engine-preview/prepare.py` и соседние модули применяют изменения CraftRadar к закреплённой версии FCL. `verify.py` проверяет архитектуру игровых библиотек и Java VM в APK. `page_size_report.py` проверяет выравнивание нативных компонентов.
-
-Для просмотра исходного движка выполните из корня репозитория (Python 3.11+ и Git с поддержкой sparse checkout):
-
-```sh
-python3 scripts/fetch_engine_sources.py ../fcl-engine-sources
-```
-
-Скрипт получает исходники и уведомления о лицензиях из официального репозитория FCL и проверяет коммит `6ffc6487d12ffdd9aa06b504ad436bbb2cb5d7d2`. [Закреплённая версия FCL](https://github.com/FCL-Team/FoldCraftLauncher/tree/6ffc6487d12ffdd9aa06b504ad436bbb2cb5d7d2)
-
-Параметр `--component` выбирает исходники Cacio17, исходную базу OpenJDK 8/17/21/25 или соответствующий рецепт Android-сборки. Например, `python3 scripts/fetch_engine_sources.py ../android-jdk21-recipe --component android-jdk21-recipe`. Полный список доступен через `--help`.
+В этом репозитории опубликован код [первой бета-версии](https://github.com/AWProger/craftradar-launcher-android/releases/tag/v0.1.0-beta.1). Для старых сборок доступны [исходники beta.17](https://craftradar.ru/downloads/craftradar-launcher/CraftRadar-Android-0.1.0-beta.17-sources.zip) и [архив выпусков](https://github.com/AWProger/craftradar-launcher-android/releases).
 
 ## Воспроизведение APK
 
